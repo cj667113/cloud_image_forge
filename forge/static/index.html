@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#292724">
+  <title>Cloud Image Forge</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/wizard.css">
+  <link rel="stylesheet" href="/redwood.css">
+  <link rel="stylesheet" href="/storage.css">
+  <link rel="stylesheet" href="/systemd.css">
+  <link rel="stylesheet" href="/exports.css">
+  <link rel="stylesheet" href="/activity.css">
+  <link rel="stylesheet" href="/access.css">
+  <link rel="stylesheet" href="/destinations.css">
+  <link rel="stylesheet" href="/mounts.css">
+  <script src="/library.js" defer></script>
+  <script src="/wizard.js" defer></script>
+  <script src="/studio.js" defer></script>
+  <script src="/systemd.js" defer></script>
+  <script src="/exports.js" defer></script>
+  <script src="/activity.js" defer></script>
+  <script src="/access.js" defer></script>
+  <script src="/mounts.js" defer></script>
+  <script src="/destinations.js" defer></script>
+  <script src="/downloads.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true"><defs>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14h18M7 17h.01M11 17h.01"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .7-9.95A7 7 0 0 1 21 11a3.5 3.5 0 0 1-1 7H7Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  </defs></svg>
+  <aside class="sidebar">
+    <a href="#images" class="brand" data-view="images" aria-label="Cloud Image Forge, Image studio"><span class="brand-mark"><svg class="icon"><use href="#i-stack"/></svg></span><span>cloud image<span class="brand-forge">forge<span class="brand-dot">.</span></span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#images" class="nav-item active" data-view="images"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Image studio</span><span id="image-count" class="nav-count">0</span></a>
+      <a href="#artifacts" class="nav-item" data-view="artifacts"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Exports</span><span id="artifact-count" class="nav-count">0</span></a>
+      <a href="#jobs" class="nav-item" data-view="jobs"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span>Activity</span><span id="job-count" class="nav-count">0</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="engine-status"><span id="engine-dot" class="status-dot pending"></span><span id="engine-label">Connecting…</span></div>
+      <button type="button" id="connection-button" class="sidebar-link" aria-label="Connection" title="Connection"><svg class="icon"><use href="#i-lock"/></svg>Connection</button>
+    </div>
+  </aside>
+  <main>
+    <div class="page-content">
+      <div id="global-error" class="notice error" role="alert" hidden></div>
+      <div id="engine-notice" class="notice warning" hidden></div>
+      <section id="view-images" class="view" aria-labelledby="images-title">
+        <div class="page-heading"><div><h1 id="images-title">Image studio</h1></div><button class="button primary" data-action="open-import" aria-label="Import image" title="Import image"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="page-action-label">Import image</span></button></div>
+        <div id="image-workspace"></div>
+      </section>
+      <section id="view-artifacts" class="view" aria-labelledby="artifacts-title" hidden><div class="page-heading"><div><h1 id="artifacts-title">Exports</h1></div><button class="button secondary" data-action="refresh" aria-label="Refresh exports" title="Refresh exports"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span class="page-action-label">Refresh</span></button></div><div id="artifacts-content"></div></section>
+      <section id="view-jobs" class="view" aria-labelledby="jobs-title" hidden><div class="page-heading"><div><h1 id="jobs-title">Activity</h1></div><button class="button secondary" data-action="refresh" aria-label="Refresh activity" title="Refresh activity"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span class="page-action-label">Refresh</span></button></div><div id="jobs-content"></div></section>
+    </div>
+  </main>
+  <dialog id="import-dialog" aria-labelledby="import-title"><form id="import-form">
+    <div class="dialog-heading"><div><h2 id="import-title">Import an image</h2></div><button type="button" class="icon-button" data-close="import-dialog" aria-label="Close import"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="segmented" role="group" aria-label="Import source">
+      <button type="button" class="selected" data-import-mode="file" aria-pressed="true">Local file</button>
+      <button type="button" data-import-mode="url" aria-pressed="false">Object storage URL</button>
+    </div>
+    <div id="import-local">
+      <label class="drop-zone" id="drop-zone" for="image-file">
+        <span class="large-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
+        <strong id="file-label">Choose a file or drop it here</strong>
+        <span id="upload-limit"></span>
+        <input id="image-file" name="file" type="file" accept=".qcow2,.raw,.img,.vhd,.vmdk,.qcow,.oci" aria-label="Source image file" aria-describedby="file-label upload-limit">
+      </label>
+    </div>
+    <div id="import-remote" hidden>
+      <label class="field">S3 URI or HTTPS URL<input id="import-url" placeholder="s3://my-bucket/base-image.qcow2" autocomplete="off">
+        <span class="field-help">Use a public or presigned HTTPS link. S3 imports use the credentials configured on the server.</span>
+      </label>
+      <details class="editor-disclosure"><summary>S3 connection options <span class="disclosure-meta">Optional</span></summary>
+        <div class="details-content form-grid">
+          <label class="field">Endpoint<input id="import-endpoint" type="url" placeholder="https://s3.example.com" disabled></label>
+          <label class="field">Region<input id="import-region" placeholder="us-east-1" disabled></label>
+        </div>
+      </details>
+    </div>
+    <p class="import-formats">QCOW2, RAW, VHD, VMDK or OCI <span id="import-format-help"></span></p>
+    <div id="import-error" class="notice error" role="alert" hidden></div><div id="upload-progress-wrap" hidden><div class="progress-heading"><span>Uploading source</span><span id="upload-percent">0%</span></div><progress id="upload-progress" max="100" value="0"></progress></div>
+    <div class="dialog-footer"><button type="button" class="button secondary" data-close="import-dialog">Cancel</button><button id="import-submit" class="button primary" type="submit">Import image<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+  </form></dialog>
+  <dialog id="library-dialog" aria-labelledby="library-title">
+    <form id="library-form">
+      <div class="dialog-heading"><h2 id="library-title"></h2></div>
+      <p id="library-description" class="muted" hidden></p>
+      <label id="library-name-field" class="field" for="library-name">Name
+        <input id="library-name" type="text" autocomplete="off" required>
+      </label>
+      <div id="library-error" class="notice error" role="alert" hidden></div>
+      <div class="dialog-footer">
+        <button type="button" class="button secondary" id="library-cancel">Cancel</button>
+        <button type="submit" class="button primary" id="library-confirm"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="auth-dialog" aria-labelledby="auth-title"><form id="auth-form"><div class="dialog-heading"><div><h2 id="auth-title">Connect to workspace</h2></div><button type="button" class="icon-button" data-close="auth-dialog" aria-label="Close connection"><svg class="icon"><use href="#i-close"/></svg></button></div><label class="field">Server access token<input id="auth-token" type="password" autocomplete="current-password" required></label><div id="auth-error" class="notice error" hidden role="alert"></div><div class="dialog-footer"><button class="button primary" type="submit">Connect<svg class="icon"><use href="#i-arrow"/></svg></button></div></form></dialog>
+  <dialog id="s3-dialog" aria-labelledby="s3-title"><form id="s3-form"><div class="dialog-heading"><div><h2 id="s3-title">Upload export to S3</h2></div><button type="button" class="icon-button" data-close="s3-dialog" aria-label="Close S3 upload"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="muted" id="s3-artifact-name"></p><label class="field">Destination S3 URI<span class="field-help">Uploads use the credentials configured on the server.</span><input id="s3-url" placeholder="s3://my-bucket/images/custom-image.qcow2" required></label><details class="editor-disclosure"><summary>S3 connection options <span class="disclosure-meta">Optional</span></summary><div class="details-content form-grid"><label class="field">Endpoint<input id="s3-endpoint" type="url" placeholder="https://s3.example.com"></label><label class="field">Region<input id="s3-region" placeholder="us-east-1"></label></div></details><p class="notice warning">Uploading to an existing object key may overwrite that file.</p><div id="s3-error" class="notice error" hidden role="alert"></div><div class="dialog-footer"><button type="button" class="button secondary" data-close="s3-dialog">Cancel</button><button class="button primary" type="submit">Upload to S3<svg class="icon"><use href="#i-upload"/></svg></button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

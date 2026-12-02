@@ -1,0 +1,42 @@
+--- a/openbsd-compat/port-linux-selinux.c
++++ b/openbsd-compat/port-linux-selinux.c
+@@ -41 +40,0 @@
+-#include <selinux/label.h>
+@@ -226 +224,0 @@
+-	struct selabel_handle *shandle = NULL;
+@@ -234,5 +232,2 @@
+-	if ((shandle = selabel_open(SELABEL_CTX_FILE, NULL, 0)) == NULL) {
+-		debug_f("selabel_open failed");
+-		return;
+-	}
+-	if (selabel_lookup(shandle, &context, path, 0700) == 0)
++	/* EL5 libselinux reads the same file-context policy via matchpathcon. */
++	if (matchpathcon(path, 0700, &context) == 0) {
+@@ -240 +235,3 @@
+-	selabel_close(shandle);
++		freecon(context);
++	}
++	matchpathcon_fini();
+--- a/sandbox-seccomp-filter.c
++++ b/sandbox-seccomp-filter.c
+@@ -47,0 +48 @@
++#include <sys/utsname.h>
+@@ -566,2 +567,16 @@
+-	if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == -1)
+-		fatal_f("prctl(PR_SET_NO_NEW_PRIVS): %s", strerror(errno));
++	if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == -1) {
++		int saved_errno = errno;
++		struct utsname uts;
++		const char *suffix;
++
++		/* EL5 2.6.18 has no no_new_privs or seccomp filter. Its stock
++		 * OpenSSH path relies on privilege separation and a chroot.
++		 * Keep these and the resource limits installed above. Other
++		 * kernels, including UEK, must install the upstream filter. */
++		if (saved_errno == EINVAL && uname(&uts) == 0 &&
++		    strncmp(uts.release, "2.6.18-", 7) == 0 &&
++		    (suffix = strrchr(uts.release, '.')) != NULL &&
++		    strcmp(suffix, ".el5") == 0)
++			return;
++		fatal_f("prctl(PR_SET_NO_NEW_PRIVS): %s", strerror(saved_errno));
++	}
